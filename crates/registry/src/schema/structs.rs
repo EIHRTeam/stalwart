@@ -5936,6 +5936,8 @@ pub struct S3Store {
     pub allow_invalid_certs: bool,
     #[serde(rename = "verifyAfterWrite")]
     pub verify_after_write: bool,
+    #[serde(rename = "virtualHostedStyle")]
+    pub virtual_hosted_style: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

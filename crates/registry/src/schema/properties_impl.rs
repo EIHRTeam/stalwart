@@ -1884,6 +1884,7 @@ impl EnumImpl for Property {
             b"verifyPeers" => Property::VerifyPeers,
             b"version" => Property::Version,
             b"viewName" => Property::ViewName,
+            b"virtualHostedStyle" => Property::VirtualHostedStyle,
             b"vrfy" => Property::Vrfy,
             b"waitOnFail" => Property::WaitOnFail,
             b"wapiVersion" => Property::WapiVersion,
@@ -2990,6 +2991,7 @@ impl EnumImpl for Property {
             b"verifyPeers" => Property::VerifyPeers,
             b"version" => Property::Version,
             b"viewName" => Property::ViewName,
+            b"virtualHostedStyle" => Property::VirtualHostedStyle,
             b"vrfy" => Property::Vrfy,
             b"waitOnFail" => Property::WaitOnFail,
             b"wapiVersion" => Property::WapiVersion,
@@ -4635,6 +4637,7 @@ impl EnumImpl for Property {
             Property::VerifyPeers => "verifyPeers",
             Property::Version => "version",
             Property::ViewName => "viewName",
+            Property::VirtualHostedStyle => "virtualHostedStyle",
             Property::Vrfy => "vrfy",
             Property::WaitOnFail => "waitOnFail",
             Property::WapiVersion => "wapiVersion",
@@ -6301,6 +6304,7 @@ impl EnumImpl for Property {
             1093 => Some(Property::VerifyPeers),
             94 => Some(Property::Version),
             368 => Some(Property::ViewName),
+            1205 => Some(Property::VirtualHostedStyle),
             623 => Some(Property::Vrfy),
             643 => Some(Property::WaitOnFail),
             386 => Some(Property::WapiVersion),
@@ -6337,7 +6341,7 @@ impl EnumImpl for Property {
         }
     }
 
-    const COUNT: usize = 1205;
+    const COUNT: usize = 1206;
 }
 
 impl serde::Serialize for Property {
