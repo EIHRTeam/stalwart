@@ -1,6 +1,6 @@
 # Repository Guidelines
 
-This is a [fork](https://github.com/EIHRTeam/stalwart) of the original [Stalwart](https://github.com/stalwartlabs/stalwart) project with several custom patchs. Changes in this repository is not intended to be merged into the original Stalwart project.
+This is a [fork](https://github.com/EIHRTeam/stalwart) of the upstream [Stalwart](https://github.com/stalwartlabs/stalwart) project with several custom patchs. Changes in this repository are not intended to be merged into the original Stalwart project.
 
 ## Project structure
 

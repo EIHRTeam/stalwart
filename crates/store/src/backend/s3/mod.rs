@@ -48,7 +48,11 @@ impl S3Store {
                 endpoint,
                 bucket: &config.bucket,
                 region,
-                style: UrlStyle::Path,
+                style: if config.virtual_hosted_style {
+                    UrlStyle::VirtualHost
+                } else {
+                    UrlStyle::Path
+                },
                 credentials,
                 retry: RetryPolicy::new(u32::try_from(config.max_retries).unwrap_or(u32::MAX)),
             },

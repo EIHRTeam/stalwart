@@ -67241,7 +67241,10 @@ impl Pickle for S3Store {
         if self.verify_after_write {
             bitmap |= 1 << 3;
         }
-        let block = crate::pickle::begin_block(out, 11, 4, bitmap);
+        if self.virtual_hosted_style {
+            bitmap |= 1 << 4;
+        }
+        let block = crate::pickle::begin_block(out, 12, 5, bitmap);
         self.region.pickle(out);
         self.bucket.pickle(out);
         self.access_key_id.pickle(out);
@@ -67315,6 +67318,7 @@ impl Pickle for S3Store {
         };
         let field9: bool = if block.has(9) { block.flag(2) } else { false };
         let field10: bool = if block.has(10) { block.flag(3) } else { true };
+        let field11: bool = if block.has(11) { block.flag(4) } else { false };
         stream.close_block(block);
         Some(Self {
             region: field0,
@@ -67328,6 +67332,7 @@ impl Pickle for S3Store {
             key_prefix: field8,
             allow_invalid_certs: field9,
             verify_after_write: field10,
+            virtual_hosted_style: field11,
         })
     }
 }
@@ -67346,6 +67351,7 @@ impl Default for S3Store {
             key_prefix: Default::default(),
             allow_invalid_certs: false,
             verify_after_write: true,
+            virtual_hosted_style: false,
         }
     }
 }
@@ -67356,7 +67362,7 @@ impl IntoValue for S3Store {
     }
 
     fn into_value_with(self, opts: ValueOptions) -> JmapValue<'static> {
-        let mut map = jmap_tools::Map::with_capacity(13);
+        let mut map = jmap_tools::Map::with_capacity(14);
         map.insert_unchecked(Property::Region, self.region.into_value_with(opts));
         map.insert_unchecked(Property::Bucket, self.bucket.into_value_with(opts));
         map.insert_unchecked(
@@ -67379,6 +67385,10 @@ impl IntoValue for S3Store {
         map.insert_unchecked(
             Property::VerifyAfterWrite,
             self.verify_after_write.into_value_with(opts),
+        );
+        map.insert_unchecked(
+            Property::VirtualHostedStyle,
+            self.virtual_hosted_style.into_value_with(opts),
         );
         JmapValue::Object(map)
     }
@@ -67408,6 +67418,7 @@ impl RegistryJsonPropertyPatch for S3Store {
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             Some(Property::AllowInvalidCerts) => self.allow_invalid_certs.patch(pointer, value),
             Some(Property::VerifyAfterWrite) => self.verify_after_write.patch(pointer, value),
+            Some(Property::VirtualHostedStyle) => self.virtual_hosted_style.patch(pointer, value),
             Some(Property::Type) => Ok(MaybeUnpatched::Unpatched {
                 property: Property::Type,
                 value,

@@ -2011,6 +2011,7 @@ pub enum Property {
     VerifyPeers = 1093,
     Version = 94,
     ViewName = 368,
+    VirtualHostedStyle = 1205,
     Vrfy = 623,
     WaitOnFail = 643,
     WapiVersion = 386,

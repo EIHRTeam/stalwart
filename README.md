@@ -1,3 +1,19 @@
+# Stalwart
+
+This is a fork of the upstream [Stalwart](https://github.com/stalwartlabs/stalwart) project with custom patches tailored to our internal deployment requirements, including:
+
+- Support for virtual-hosted-style addressing when using S3-compatible object storage for blob storage.
+- Support for outbound email delivery via the Oracle Cloud Infrastructure (OCI) Email Delivery HTTPS API.
+
+> [!IMPORTANT]
+> `virtualHostedStyle` defaults to `false`. Enable it only after all nodes have been upgraded, as older versions ignore and discard this setting when saving configurations. Before downgrading, disable it and ensure the S3 service supports path-style addressing. For HTTPS, the TLS certificate must match the full bucket-prefixed hostname, particularly when bucket names contain dots.
+
+Unless otherwise specified, all modifications made in this fork relative to the upstream project are licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](https://www.gnu.org/licenses/agpl-3.0.html).
+
+Copyright © 2026 Endfield Industries Human Resource Team.
+
+---
+
 <p align="center">
     <a href="https://stalw.art">
     <img src="./img/logo-red.svg" height="150">
@@ -35,7 +51,7 @@
 Key features:
 
 - **Email** server with complete protocol support:
-  - JMAP: 
+  - JMAP:
     * [JMAP for Mail](https://datatracker.ietf.org/doc/html/rfc8621) server.
     * [JMAP for Sieve Scripts](https://www.rfc-editor.org/rfc/rfc9661.html).
     * [JMAP Object Metadata](https://datatracker.ietf.org/doc/html/draft-ietf-jmap-metadata-04) for e-mails, mailboxes, calendars, contacts, files and Sieve scripts.
@@ -113,7 +129,7 @@ Key features:
   - Memory safe (thanks to Rust).
 - **Scalable and fault-tolerant**:
   - Designed to handle growth seamlessly, from small setups to large-scale deployments of thousands of nodes.
-  - Built with **fault tolerance** and **high availability** in mind, recovers from hardware or software failures with minimal operational impact. 
+  - Built with **fault tolerance** and **high availability** in mind, recovers from hardware or software failures with minimal operational impact.
   - Peer-to-peer cluster coordination or with **Kafka**, **Redpanda**, **NATS** or **Redis**.
   - **Kubernetes**, **Apache Mesos** and **Docker Swarm** support for automated scaling and container orchestration.
   - Read replicas, sharded blob storage and in-memory data stores for high performance and low latency.
@@ -124,7 +140,7 @@ Key features:
   - OAuth scopes, connected applications management and [Client ID Metadata Documents](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/).
   - **LDAP**, **OIDC**, **SQL** or built-in authentication backend support.
   - System for Cross-domain Identity Management ([SCIM](https://www.rfc-editor.org/info/rfc7643/)) v2 for automated provisioning.
-  - Two-factor authentication with Time-based One-Time Passwords (`2FA-TOTP`) 
+  - Two-factor authentication with Time-based One-Time Passwords (`2FA-TOTP`)
   - Passkeys ([WebAuthn](https://www.w3.org/TR/webauthn-3/)) for passwordless, phishing-resistant sign-in.
   - Application passwords (App Passwords).
   - Roles and permissions.
@@ -210,8 +226,8 @@ Part of the development of this project was funded through:
 
 This project is dual-licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0; as published by the Free Software Foundation) and the **Stalwart Enterprise License 3.0 (SELv3)**:
 
-- The [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt) is a free software license that ensures your freedom to use, modify, and distribute the software, with the condition that any modified versions of the software must also be distributed under the same license. 
-- The [Stalwart Enterprise License 3.0 (SELv3)](https://stalw.art/legal/license) is a proprietary license designed for commercial use. It offers additional features and greater flexibility for businesses that do not wish to comply with the AGPL-3.0 license requirements. 
+- The [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt) is a free software license that ensures your freedom to use, modify, and distribute the software, with the condition that any modified versions of the software must also be distributed under the same license.
+- The [Stalwart Enterprise License 3.0 (SELv3)](https://stalw.art/legal/license) is a proprietary license designed for commercial use. It offers additional features and greater flexibility for businesses that do not wish to comply with the AGPL-3.0 license requirements.
 
 Each file in this project contains a license notice at the top, indicating the applicable license(s). The license notice follows the [REUSE guidelines](https://reuse.software/) to ensure clarity and consistency. The full text of each license is available in the [LICENSES](./LICENSES/) directory.
 
